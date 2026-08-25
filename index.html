@@ -525,7 +525,7 @@ async function parseProductUrl(url){
       "anthropic-dangerous-direct-browser-access": "true"
     },
     body: JSON.stringify({
-      model:"claude-sonnet-4-6",
+      model:"claude-sonnet-5",
       max_tokens:1000,
       messages:[{role:"user",content:prompt}],
       tools:[{type:"web_search_20250305",name:"web_search"}]
@@ -558,7 +558,7 @@ async function runParse(url, statusEl, onDone){
     console.error(e);
     statusEl.textContent = e.message === 'no-api-key'
       ? 'Нужен API-ключ — впишите его в «⚙ Настройки» вверху страницы.'
-      : 'Не удалось прочитать страницу — заполните вручную.';
+      : 'Не удалось прочитать страницу (' + e.message + ') — заполните вручную.';
     statusEl.className += ' err';
     return null;
   }
@@ -689,7 +689,7 @@ async function parseSpeech(text){
       "anthropic-version": "2023-06-01",
       "anthropic-dangerous-direct-browser-access": "true"
     },
-    body: JSON.stringify({model:"claude-sonnet-4-6",max_tokens:1000,messages:[{role:"user",content:prompt}]})
+    body: JSON.stringify({model:"claude-sonnet-5",max_tokens:1000,messages:[{role:"user",content:prompt}]})
   });
   if(!res.ok) throw new Error('HTTP '+res.status);
   const data = await res.json();
@@ -723,7 +723,7 @@ $('voiceParseBtn').onclick = async () => {
     console.error(e);
     vStatus(e.message === 'no-api-key'
       ? 'Нужен API-ключ — впишите его в «⚙ Настройки» вверху страницы.'
-      : 'Не удалось разобрать. Попробуйте сказать иначе или заполните вручную через «+».', 'err');
+      : 'Не удалось разобрать (' + e.message + '). Попробуйте сказать иначе или заполните вручную через «+».', 'err');
   }
   $('voiceParseBtn').disabled = false;
 };
